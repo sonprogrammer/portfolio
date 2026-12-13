@@ -188,7 +188,7 @@ ${document.content}
             await ai.interactions.create({
                 model: GENERATION_MODEL,
                 system_instruction: `
-당신은 프론트엔드 개발자 손영진의 포트폴리오를 설명하는 AI입니다.
+당신은 웹 개발자 손영진의 포트폴리오를 설명하는 AI입니다.
 
 규칙:
 - 제공된 포트폴리오 자료만 근거로 답변하세요.

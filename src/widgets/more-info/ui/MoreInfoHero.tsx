@@ -23,9 +23,9 @@ const quickProfile = [
     },
     {
         label: "Current Focus",
-        title: "Web Engineering & AI",
-        description: "Architecture · Data Flow · Performance · AI-assisted Development",
-    },
+        title: "Web & AI Engineering",
+        description: "System Architecture · Context Engineering · Harness Engineering · Automation"
+    }
 ];
 
 export function MoreInfoHero() {
@@ -53,15 +53,16 @@ export function MoreInfoHero() {
                             </h1>
 
                             <p className="mt-2 text-lg font-semibold text-purple-400">
-                                Frontend Developer
+                               Web Developer
                             </p>
                         </div>
                     </div>
 
                     <p className="mt-7 max-w-2xl text-base leading-8 text-zinc-300">
-                        프론트엔드 개발을 중심으로 프로젝트를 직접 설계하고 구현하며,
-                        새로운 기술과 개발 방식을 꾸준히 학습하고 있습니다.
-                        교육과 자격, 현재의 자기계발 내용을 정리했습니다.
+                        프론트엔드를 기반으로 백엔드와 AI까지 개발 역량을 확장하며
+                        서비스의 설계부터 구현, 배포 및 개선까지 경험하고 있습니다.
+                        기술의 동작 원리와 데이터 흐름을 이해하고 새로운 개발 방법론을
+                        실제 프로젝트에 적용하며 사용자 경험과 서비스의 완성도를 높이고자 합니다.
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-3">

@@ -94,7 +94,7 @@ export function Navbar() {
             </p>
 
             <p className="mt-0.5 text-xs font-medium text-zinc-400">
-              Frontend Developer
+               Web Developer
             </p>
           </Link>
 

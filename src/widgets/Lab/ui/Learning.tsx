@@ -1,78 +1,105 @@
+
 import { SectionHeader } from "@/shared/ui/project-section-ui";
-import { Braces, CheckCircle2, Network, Workflow } from "lucide-react";
+import {
+    ArrowRight,
+    Braces,
+    CheckCircle2,
+    FlaskConical,
+    Network,
+    RefreshCw
+} from "lucide-react";
 
 const learningItems = [
     {
         icon: Network,
-        title: "서비스 구조를 추측하는 습관",
-        description: "웹이나 앱을 사용하다 궁금한 기능이 생기면 화면 뒤에서 어떤 API와 데이터 흐름으로 동작할지 먼저 예상해봅니다. 이후 실제 사례나 기술 자료를 찾아보며 제가 생각한 구조와 비교합니다.",
+        title: "System Thinking",
+        description: "서비스를 사용하면서 화면 뒤에서 어떤 시스템 구조와 데이터 흐름으로 동작하는지 고민합니다. 예상한 구조를 공식 문서와 실제 구현 사례를 통해 비교하며 이해의 범위를 넓히고 있습니다.",
         points: [
-            "기능을 보며 클라이언트와 서버의 역할 추측",
-            "데이터가 어디에서 생성되고 전달되는지 예상",
-            "AI 기능이라면 로컬, 클라우드 처리 방식과 API 구조 등을 고민",
-            "궁금한 부분은 검색을 통해 실제 구현 사례와 비교",
-        ],
+            "서비스의 동작 원리와 시스템 구조 분석",
+            "클라이언트와 서버의 역할 및 책임 구분",
+            "데이터의 생성, 전달, 저장 과정 이해",
+            "기술 자료와 구현 사례를 통한 가설 검증"
+        ]
     },
     {
         icon: Braces,
-        title: "Frontend Engineering",
-        description: "새로운 라이브러리를 많이 아는 것보다 기능이 어떤 구조와 데이터 흐름 위에서 동작하는지 이해하는 데 집중하고 있습니다.",
+        title: "Engineering Fundamentals",
+        description: "특정 프레임워크나 라이브러리의 사용법에만 집중하기보다 다양한 기술 환경에서도 활용할 수 있는 개발 원리와 문제 해결 역량을 학습합니다.",
         points: [
-            "서버 상태와 클라이언트 상태의 책임 구분",
-            "기능 확장을 고려한 컴포넌트와 모듈 구조",
-            "실시간 데이터와 API 요청 흐름 이해",
-            "렌더링과 네트워크 성능 개선 방법 학습",
-        ],
+            "상태 관리와 데이터 흐름 및 모듈 설계",
+            "인증, 인가 및 클라이언트와 서버의 통신 구조",
+            "렌더링과 네트워크 성능 최적화",
+            "테스트, 예외 처리 및 시스템 안정성"
+        ]
     },
     {
-        icon: Workflow,
-        title: "Workflow Automation",
-        description: "n8n을 통해 자동화의 기본 흐름을 익힌 뒤 현재는 Codex를 활용해 Harness, Skill, RAG 등 AI 개발 워크플로우를 다양한 방식으로 학습하고 있습니다.",
-
+        icon: FlaskConical,
+        title: "Continuous Experimentation",
+        description: "새로운 기술과 개발 방법론을 지속적으로 탐색하고 직접 실험합니다. 기술의 장단점과 적용 조건을 파악한 뒤 실제 프로젝트에 필요한 방식으로 활용하고 있습니다.",
         points: [
-            "Trigger와 작업 단계로 이어지는 자동화 흐름 이해",
-            "Harness의 실행 환경과 도구, 검증 흐름 학습",
-            "반복되는 작업 절차를 Skill로 정리해 적용",
-        ],
+            "공식 문서와 기술 업데이트를 통한 지속적인 학습",
+            "기술별 장단점과 프로젝트 적용 조건 비교",
+            "사이드 프로젝트를 통한 구현 및 검증",
+            "실험 결과를 바탕으로 기존 개발 방식 개선"
+        ]
+    }
+];
+
+const learningCycle = [
+    {
+        title: "Observe",
+        description: "서비스와 기술 관찰"
     },
+    {
+        title: "Analyze",
+        description: "동작 원리 및 문제 분석"
+    },
+    {
+        title: "Experiment",
+        description: "직접 구현하고 검증"
+    },
+    {
+        title: "Apply",
+        description: "실제 프로젝트에 적용"
+    },
+    {
+        title: "Improve",
+        description: "결과 분석 및 개선"
+    }
 ];
 
 export function Learning() {
     return (
-        <section id='learning' className="scroll-mt-24">
+        <section id="learning" className="scroll-mt-24">
             <SectionHeader
                 number="03"
                 title="Learning System"
-                description="하나의 기술에만 집중하기보다 개발 역량과 도구 활용 능력을 함께 확장하고 있습니다."
+                description="기술을 단순히 익히는 데 그치지 않고 동작 원리를 이해하며 직접 실험하고 실제 프로젝트에 적용합니다."
             />
 
-            <div className="mt-5 grid gap-6 md:grid-cols-2 lg:grid-cols-3 sm:px-10">
+            <div className="mt-8 grid gap-6 sm:px-10 md:grid-cols-2 lg:grid-cols-3">
                 {learningItems.map(item => {
                     const Icon = item.icon;
-
                     return (
                         <article
                             key={item.title}
-                            className="flex flex-col rounded-[2.5rem] border border-zinc-800 bg-zinc-900/60 p-6 sm:p-8 backdrop-blur-md shadow-xl text-zinc-100 transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/80"
+                            className="flex flex-col rounded-[2.5rem] border border-zinc-800 bg-zinc-900/60 p-6 text-zinc-100 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-zinc-700 hover:bg-zinc-900/80 sm:p-8"
                         >
                             <div className="flex items-center gap-4">
                                 <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-purple-500/20 bg-purple-500/10 text-purple-400 shadow-inner">
-                                    <Icon size={20} />
+                                    <Icon size={20} aria-hidden="true" />
                                 </div>
-
-                                <h3 className="font-extrabold text-white tracking-tight text-base">
+                                <h3 className="text-base font-extrabold tracking-tight text-white">
                                     {item.title}
                                 </h3>
                             </div>
-
-                            <p className="mt-4 text-sm leading-6 text-zinc-300 font-medium">
+                            <p className="mt-4 text-sm font-medium leading-7 text-zinc-300">
                                 {item.description}
                             </p>
-
-                            <div className="mt-6 flex-1 space-y-2.5 border-t border-zinc-800/80 pt-5">
-                                {item.points.map((point, idx) => (
-                                    <div
-                                        key={idx}
+                            <ul className="mt-6 flex-1 space-y-3 border-t border-zinc-800/80 pt-5">
+                                {item.points.map(point => (
+                                    <li
+                                        key={point}
                                         className="flex items-start gap-2.5"
                                     >
                                         <CheckCircle2
@@ -80,15 +107,66 @@ export function Learning() {
                                             className="mt-1 shrink-0 text-purple-400"
                                             aria-hidden="true"
                                         />
-                                        <span className="text-xs text-zinc-400 font-medium leading-relaxed">
+                                        <span className="text-xs font-medium leading-relaxed text-zinc-400">
                                             {point}
                                         </span>
-                                    </div>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </article>
                     );
                 })}
+            </div>
+
+            <div className="mt-6 sm:px-10">
+                <div className="rounded-[2.5rem] border border-zinc-800 bg-zinc-900/60 p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-zinc-700 sm:p-8">
+                    <div className="flex items-center gap-3">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-400">
+                            <RefreshCw size={18} aria-hidden="true" />
+                        </div>
+                        <div>
+                            <p className="text-xs font-black uppercase tracking-[0.16em] text-purple-400">
+                                My Learning Cycle
+                            </p>
+                            <h3 className="mt-1 text-base font-extrabold tracking-tight text-white">
+                                학습을 실제 개발 경험으로 연결합니다.
+                            </h3>
+                        </div>
+                    </div>
+                    <ol className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-stretch">
+                        {learningCycle.map((item, index) => (
+                            <li
+                                key={item.title}
+                                className="flex flex-1 flex-col gap-3 lg:flex-row lg:items-center"
+                            >
+                                <div className="flex h-full flex-1 flex-col justify-center rounded-2xl border border-zinc-800/80 bg-zinc-950/40 p-4 transition-colors hover:border-purple-500/30">
+                                    <span className="text-xs font-bold tabular-nums text-purple-400">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </span>
+                                    <h4 className="mt-2 text-sm font-extrabold text-white">
+                                        {item.title}
+                                    </h4>
+                                    <p className="mt-2 text-xs font-medium leading-relaxed text-zinc-400">
+                                        {item.description}
+                                    </p>
+                                </div>
+                                {index < learningCycle.length - 1 && (
+                                    <ArrowRight
+                                        size={16}
+                                        className="mx-auto shrink-0 rotate-90 text-zinc-600 lg:rotate-0"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                            </li>
+                        ))}
+                    </ol>
+                    <p className="mt-6 border-t border-zinc-800/80 pt-5 text-sm font-medium leading-7 text-zinc-300">
+                        새로운 기술을 무조건 도입하기보다 해결하려는 문제와
+                        기술의 특성을 먼저 이해합니다. 실제 프로젝트에서 발견한
+                        문제를 다시 학습의 출발점으로 삼아 설계와 구현 역량을
+                        지속적으로 개선하고 있습니다.
+                    </p>
+                </div>
             </div>
         </section>
     );
