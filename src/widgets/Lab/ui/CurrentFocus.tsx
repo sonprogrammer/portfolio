@@ -3,7 +3,7 @@ import { SectionHeader } from "@/shared/ui/project-section-ui";
 const focusItems = [
     {
         title: "AI Engineering",
-        description: "Codex와 Claude Code를 활용하며 컨텍스트 엔지니어링, 하네스 엔지니어링, 에이전트 오케스트레이션 등 AI 기반 개발 방법론을 학습하고 실제 개발 프로세스에 적용하고 있습니다.",
+        description: "Codex와 Claude를 활용하며 컨텍스트 엔지니어링, 하네스 엔지니어링, 에이전트 오케스트레이션 등 AI 기반 개발 방법론을 학습하고 실제 개발 프로세스에 적용하고 있습니다.",
         status: "Active"
     },
     {

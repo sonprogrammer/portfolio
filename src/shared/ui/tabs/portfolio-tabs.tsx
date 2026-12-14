@@ -8,6 +8,7 @@ export type PortfolioTabItem = {
   label: string;
   href: string;
   description?: string
+  badge?: string
 };
 
 type PortfolioTabsProps = {
@@ -41,7 +42,14 @@ export function PortfolioTabs({
                 }
   `}
             >
-              {item.label}
+              <span className="inline-flex items-center gap-1.5">
+                {item.label}
+                {item.badge && (
+                  <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 text-[9px] font-black leading-none tracking-wide text-purple-300">
+                    {item.badge}
+                  </span>
+                )}
+              </span>
               {item.description && (
                 <span className="text-xs font-medium text-zinc-500 lg:hidden">
                   {item.description}

@@ -23,7 +23,7 @@ const aiUsage = [
     "코드 리뷰 및 결과물 검증"
 ];
 
-const aiTools = ["Codex", "Claude Code"];
+const aiTools = ["Codex", "Claude"];
 
 const harnessCapabilities = [
     {
@@ -82,7 +82,7 @@ const harnessWorkflow = [
 ];
 
 const harnessTools = [
-    "Claude Code",
+    "Claude",
     "Python",
     "Skills",
     "Hooks",
@@ -116,7 +116,7 @@ export function AiAssit() {
                         구현 역량을 확장합니다.
                     </h3>
                     <p className="mt-4 text-sm font-medium leading-7 text-zinc-300">
-                        Codex와 Claude Code를 활용하여 서비스 기획부터
+                        Codex와 Claude를 활용하여 서비스 기획부터
                         설계, 구현, 검증까지 개발 과정 전반의 생산성을 높이고
                         있습니다. 작업의 목적과 특성에 따라 도구를 선택하고
                         기술적 의사결정과 결과물에 대한 책임은 직접 유지합니다.
@@ -230,7 +230,7 @@ export function AiAssit() {
                     </h4>
                     <p className="mt-4 max-w-4xl text-sm font-medium leading-7 text-zinc-300">
                         프로젝트마다 AI에게 반복적으로 작업 방식과 검증 기준을
-                        전달하는 문제를 개선하기 위해 Claude Code 기반 개발
+                        전달하는 문제를 개선하기 위해 Claude 기반 개발
                         하네스를 구성했습니다. 요구사항 분석부터 작업 분해,
                         독립적인 세션 실행, 완료 조건 검증 및 리뷰까지 일관된
                         프로세스로 수행할 수 있도록 설계했습니다.
@@ -272,7 +272,7 @@ export function AiAssit() {
                         <div className="flex items-center gap-2 text-purple-300">
                             <ShieldCheck size={18} aria-hidden="true" />
                             <h4 className="text-sm font-bold">
-                                Verification over Assumption
+                                Verification
                             </h4>
                         </div>
                         <p className="mt-3 text-sm font-medium leading-7 text-zinc-300">

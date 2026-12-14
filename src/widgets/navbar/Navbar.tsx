@@ -45,7 +45,8 @@ const tabs: PortfolioTabItem[] = [
     id: "lab",
     label: "Lab",
     href: "/lab",
-    description: '개발 방식 및 AI 활용'
+    description: '개발 방식 및 AI 활용',
+    badge: 'AI'
   },
   {
     id: "more-info",

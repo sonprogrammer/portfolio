@@ -1,5 +1,7 @@
 
 import { ArrowDownRight, BrainCircuit, ChartNoAxesCombined, Eye, Layers3, Lightbulb, RefreshCw, Sparkles } from "lucide-react";
+import { SiClaude } from "react-icons/si";
+import { TbBrandOpenai } from "react-icons/tb";
 
 
 const learning = [
@@ -81,7 +83,25 @@ export function LabHero() {
             직접 설계하고 검증합니다.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-purple-400">
+              Primary AI Tools
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              <span className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 px-3.5 py-2 text-xs font-bold text-zinc-200 shadow-md backdrop-blur-md">
+                <TbBrandOpenai size={15} className="text-white" aria-hidden="true" />
+                Codex
+              </span>
+
+              <span className="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950/70 px-3.5 py-2 text-xs font-bold text-zinc-200 shadow-md backdrop-blur-md">
+                <SiClaude size={15} className="text-[#D97757]" aria-hidden="true" />
+                Claude
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#teumsae"
               className="flex items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-950/80 px-4.5 py-2.5 text-sm font-extrabold text-zinc-300 transition-all hover:-translate-y-0.5 hover:border-purple-500/50 hover:text-white backdrop-blur-md shadow-md"
@@ -117,7 +137,7 @@ export function LabHero() {
                 </p>
 
                 <h2 className="mt-2 text-lg font-extrabold text-white tracking-tight">
-                  궁금함을 구현과 개선으로 연결합니다.
+                  발견한 불편을 구현과 개선으로 해결합니다.
                 </h2>
               </div>
 
