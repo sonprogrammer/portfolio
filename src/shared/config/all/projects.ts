@@ -23,8 +23,8 @@ export const projects = [
             "QR 기반 O2O 이용 흐름",
             "B2B 운영 대시보드",
         ],
-        metric: "97%",
-        metricLabel: "AI 분석 결과 DB 재사용으로 재조회 시간 단축",
+        metric: "10.16s → 0.27s",
+        metricLabel: "Chrome Network 5회 측정 · AI 매출 분석 재조회 약 97% 단축",
         theme: {
             icon: "bg-orange-500/10 text-orange-500",
             border: "hover:border-orange-500/40",
@@ -59,8 +59,8 @@ export const projects = [
             "Timeout 및 조건부 Retry 기반 AI 요청 안정화",
             "Redis 기반 Refresh Token Rotation 및 서버 측 무효화",
         ],
-        metric: "11ms",
-        metricLabel: "AI 검색 결과 캐싱. 평균 재조회 시간 867ms → 11ms",
+        metric: "1,046.1ms → 0.5ms",
+        metricLabel: "performance.now() 5회 평균 · 동일 음식 영양 정보 재조회 99% 이상 단축",
         theme: {
             icon: "bg-emerald-500/10 text-emerald-500",
             border: "hover:border-emerald-500/40",
@@ -96,7 +96,7 @@ export const projects = [
             "실시간 시세 정합성 및 장애 복구",
         ],
         metric: "4.68s → 0.9s",
-        metricLabel: "초기 시세 로딩",
+        metricLabel: "Production · Chrome Network 5회 측정 · 초기 시세 로딩 약 81% 단축",
         theme: {
             icon: "bg-red-500/10 text-red-500",
             border: "hover:border-red-500/40",
@@ -131,7 +131,7 @@ export const projects = [
             "JWT 인증과 채팅방 접근 권한 검증"
         ],
         metric: "8.0s → 1.1s",
-        metricLabel: "LCP",
+        metricLabel: "Lighthouse 5회 측정 · LCP 약 86% 개선",
         theme: {
             icon: "bg-blue-500/10 text-blue-500",
             border: "hover:border-blue-500/40",

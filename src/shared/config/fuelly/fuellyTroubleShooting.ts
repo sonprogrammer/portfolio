@@ -47,7 +47,7 @@ export const fuellyTroubleshooting: TroubleshootingItem[] = [
       "TanStack Query를 활용해 음식별 AI 검색 결과를 캐싱하고, 동일한 음식을 다시 검색할 경우 네트워크 요청 없이 기존 캐시 데이터를 재사용하도록 구성했습니다.",
     results: [
       "동일 음식 재검색 시 불필요한 AI API 및 네트워크 요청 제거",
-      "동일 환경 5회 평균 기준 결과 표시 시간 867.1ms → 10.9ms로 약 98.7% 단축",
+      "performance.now() 기반 동일 환경 5회 평균 기준 영양 정보 재조회 시간 1,046.1ms → 0.5ms로 99% 이상 단축",
       "Chrome DevTools Network 탭에서 동일 음식 재검색 시 추가 네트워크 요청 없이 캐시가 재사용되는 동작을 수동 검증",
 
     ],

@@ -8,29 +8,33 @@ const metrics = [
   {
     value: 97,
     suffix: '%',
-    label: "AI 분석 결과 DB 재사용으로 재조회 시간 단축",
+    label: "AI 매출 분석 재조회 10.16초 → 0.27초",
     project: "MungPass",
+    measurement: "Chrome Network 5회 측정",
     color: 'text-orange-400'
   },
   {
-    value: 11,
-    suffix: "ms",
-    label: "AI 검색 결과 캐싱으로 평균 재조회 시간 867ms → 11ms",
+    value: 99,
+    suffix: "%+",
+    label: "영양 정보 재조회 1,046.1ms → 0.5ms",
     project: "Fuelly",
+    measurement: "performance.now() 5회 평균",
     color: 'text-emerald-500'
   },
   {
     value: 81,
     suffix: '%',
-    label: "초기 시세 로딩 단축",
+    label: "초기 시세 로딩 4.68초 → 0.9초",
     project: "Virtual Coin",
+    measurement: "Production · Chrome Network 5회 측정",
     color: 'text-red-400'
   },
   {
     value: 86,
     suffix: '%',
-    label: "LCP 개선",
+    label: "LCP 8.0초 → 1.1초",
     project: "BNTY",
+    measurement: "Lighthouse 5회 측정",
     color: 'text-blue-400'
   },
 
@@ -103,8 +107,9 @@ export function HomeHero() {
                     {metric.label}
                   </p>
 
-                  <p className={`mt-1 text-xs  ${metric.color}`}>
-                    {metric.project}
+                  <p className="mt-1 text-xs text-zinc-500">
+                    <span className={metric.color}>{metric.project}</span>
+                    <span> · {metric.measurement}</span>
                   </p>
                 </div>
 
