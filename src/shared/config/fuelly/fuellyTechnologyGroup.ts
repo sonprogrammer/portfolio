@@ -1,13 +1,14 @@
 export const fuellyTechnologyGroups = [
   {
     title: "Frontend",
-    description: "영양 관리 화면과 식단 데이터를 시각적으로 구성",
+    description: "영양 관리 화면과 식단 데이터를 시각화하고 기기에서 바코드를 인식",
     items: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
       "Recharts",
+      "zxing-wasm",
     ],
   },
   {
@@ -22,33 +23,36 @@ export const fuellyTechnologyGroups = [
     ],
   },
   {
-    title: "Backend & Auth",
-    description: "서버 API와 데이터 저장, Redis 기반 인증 세션 및 토큰 Rotation 구현",
+    title: "Backend · Auth · Automation",
+    description: "서버 API와 데이터 저장, 인증 세션 및 예약 알림 처리",
     items: [
       "Route Handler",
       "MongoDB",
       "jose",
       "JWT",
-      "Redis"
+      "Redis",
+      "Web Push",
+      "Vercel Cron"
     ],
   },
   {
-    title: "AI",
-    description: "사용자 설정과 영양 데이터를 기반으로 개인화된 AI 추천 흐름을 구성",
+    title: "AI & Food Data",
+    description: "공공데이터를 우선 조회하고 없는 영양 정보만 AI로 보완",
     items: [
       "Groq API",
       "GPT-OSS 20B",
       "JSON Schema",
-      "Runtime Validation",
-      "Timeout & Retry",
-      "Vitest",
+      "공공데이터포털 API",
+      "식품안전나라 API",
+      "Open Food Facts API",
     ],
   },
   {
-    title: "CI",
+    title: "Quality & CI",
     description:
-      "GitHub Actions에서 자동 검사를 실행하고 Husky, lint-staged로 커밋 전 변경 파일을 검사",
+      "테스트와 자동 검사를 실행하고 커밋 전 변경 파일을 검사",
     items: [
+      "Vitest",
       "GitHub Actions",
       "Husky",
       "lint-staged"

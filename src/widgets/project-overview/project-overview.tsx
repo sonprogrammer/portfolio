@@ -70,7 +70,7 @@ export function ProjectOverview() {
                   <h3 className="text-4xl font-black tracking-tight text-white">{featuredProject.name}</h3>
                   {featuredProject.recentUpdate && (
                     <span className={`rounded-full border ${featuredProject.theme.border} ${featuredProject.theme.glow} px-2.5 py-1 text-[10px] font-semibold ${featuredProject.theme.text}`}>
-                      최근 업데이트
+                      {featuredProject.updateLabel ?? "최근 업데이트"}
                     </span>
                   )}
                 </div>
@@ -174,7 +174,7 @@ export function ProjectOverview() {
                     <h3 className="text-2xl font-black text-white">{project.name}</h3>
                     {project.recentUpdate && (
                       <span className={`rounded-full border ${project.theme.border} ${project.theme.glow} px-2 py-0.5 text-[10px] font-semibold ${project.theme.text}`}>
-                        최근 업데이트
+                        {project.updateLabel ?? "최근 업데이트"}
                       </span>
                     )}
                   </div>

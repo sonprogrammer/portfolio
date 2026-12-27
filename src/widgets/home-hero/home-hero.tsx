@@ -14,11 +14,11 @@ const metrics = [
     color: 'text-orange-400'
   },
   {
-    value: 99,
-    suffix: "%+",
-    label: "영양 정보 재조회 1,046.1ms → 0.5ms",
+    value: 67,
+    suffix: "%↓",
+    label: "AI 한도 초과 시 최대 요청 6회 → 2회",
     project: "Fuelly",
-    measurement: "performance.now() 5회 평균",
+    measurement: "SDK와 앱의 중복 재시도 제거, Mock 서버 측정",
     color: 'text-emerald-500'
   },
   {
@@ -26,7 +26,7 @@ const metrics = [
     suffix: '%',
     label: "초기 시세 로딩 4.68초 → 0.9초",
     project: "Virtual Coin",
-    measurement: "Production · Chrome Network 5회 측정",
+    measurement: "Production, Chrome Network 5회 측정",
     color: 'text-red-400'
   },
   {
@@ -109,7 +109,7 @@ export function HomeHero() {
 
                   <p className="mt-1 text-xs text-zinc-500">
                     <span className={metric.color}>{metric.project}</span>
-                    <span> · {metric.measurement}</span>
+                    <span className="ml-2">{metric.measurement}</span>
                   </p>
                 </div>
 

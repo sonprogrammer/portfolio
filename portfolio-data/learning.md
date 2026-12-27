@@ -102,7 +102,7 @@ n8n 강의를 통해 여러 서비스와 데이터를 연결하고 Trigger부터
 
 - Trigger와 작업 단계로 이어지는 자동화 흐름 이해
 - Codex 에이전트의 역할과 작업 범위 분리
-- Harness의 실행 환경과 도구·검증 흐름 학습
+- Harness의 실행 환경과 도구 및 검증 흐름 학습
 - 반복되는 작업 절차를 Skill로 정리해 적용
 - Chunking, Embedding, Vector Database를 연결하는 RAG 구조 학습
 
@@ -128,7 +128,7 @@ AI에게 개발을 모두 맡기기보다 직접 정한 아이디어와 구현 �
 
 ### AI-assisted Development
 
-Codex 에이전트의 역할과 작업 범위를 나누고, 컨텍스트 관리와 CI·QA 검증을 통해 생성 코드를 검토하고 통합하는 방식을 개선하고 있습니다.
+Codex 에이전트의 역할과 작업 범위를 나누고, 컨텍스트 관리와 CI 및 QA 검증을 통해 생성 코드를 검토하고 통합하는 방식을 개선하고 있습니다.
 
 ### Frontend Engineering
 

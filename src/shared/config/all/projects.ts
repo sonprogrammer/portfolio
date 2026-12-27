@@ -24,7 +24,7 @@ export const projects = [
             "B2B 운영 대시보드",
         ],
         metric: "10.16s → 0.27s",
-        metricLabel: "Chrome Network 5회 측정 · AI 매출 분석 재조회 약 97% 단축",
+        metricLabel: "AI 매출 분석 재조회 약 97% 단축 (Chrome Network 5회 측정)",
         theme: {
             icon: "bg-orange-500/10 text-orange-500",
             border: "hover:border-orange-500/40",
@@ -40,11 +40,11 @@ export const projects = [
         name: "Fuelly",
         projectType: "Personal Project",
         period: "2025.12 ~ 2026.01",
-        category: "AI · NUTRITION",
+        category: "AI & NUTRITION",
         summary:
-            "AI 기반 개인 맞춤 영양 관리 서비스",
+            "공공데이터와 AI로 영양 정보를 찾고, 남은 목표에 맞는 음식을 추천하는 식단 관리 서비스",
         description:
-            "사용자 식습관과 영양 목표를  반영한 AI 추천에 구조화 응답 검증과 조건부 재시도를 적용하고 Redis 기반 Refresh Token Rotation과 서버 측 무효화로 인증 안정성을 강화했습니다.",
+            "공공데이터에서 영양 정보를 먼저 찾고 없는 값만 AI로 추정하도록 개선했습니다. SDK와 앱의 중복 재시도를 제거해 AI 요청을 줄이고, Redis 기반 Refresh Token Rotation과 서버 측 무효화로 인증 안정성을 강화했습니다.",
         icon: BrainCircuit,
         technologies: [
             "Next.js",
@@ -55,12 +55,12 @@ export const projects = [
             "Zustand",
         ],
         highlights: [
-            "AI 개인화 추천 및 구조화 응답 검증",
-            "Timeout 및 조건부 Retry 기반 AI 요청 안정화",
+            "공공데이터 우선 조회 및 AI 추정값 보완",
+            "AI 중복 재시도 제거 및 사용자별 요청 제한",
             "Redis 기반 Refresh Token Rotation 및 서버 측 무효화",
         ],
-        metric: "1,046.1ms → 0.5ms",
-        metricLabel: "performance.now() 5회 평균 · 동일 음식 영양 정보 재조회 99% 이상 단축",
+        metric: "67%↓",
+        metricLabel: "AI 최대 요청 6회 → 2회 (Mock 서버 측정)",
         theme: {
             icon: "bg-emerald-500/10 text-emerald-500",
             border: "hover:border-emerald-500/40",
@@ -68,7 +68,8 @@ export const projects = [
             glow: "bg-emerald-500/10",
         },
         link: '/fuelly',
-        recentUpdate: true
+        recentUpdate: true,
+        updateLabel: "최근 업데이트 2026.12"
     },
 
     {
@@ -76,7 +77,7 @@ export const projects = [
         name: "Virtual Coin(VC)",
         projectType: "Personal Project",
         period: "2025.03 ~ 2025.04",
-        category: "CRYPTO TRADING · REALTIME",
+        category: "REALTIME CRYPTO TRADING",
         summary:
             "Upbit API 기반 실시간 모의 코인 투자 서비스",
         description:
@@ -96,7 +97,7 @@ export const projects = [
             "실시간 시세 정합성 및 장애 복구",
         ],
         metric: "4.68s → 0.9s",
-        metricLabel: "Production · Chrome Network 5회 측정 · 초기 시세 로딩 약 81% 단축",
+        metricLabel: "초기 시세 로딩 약 81% 단축 (Production, Chrome Network 5회 측정)",
         theme: {
             icon: "bg-red-500/10 text-red-500",
             border: "hover:border-red-500/40",
@@ -104,14 +105,15 @@ export const projects = [
             glow: "bg-red-500/10",
         },
         link: '/vc',
-        recentUpdate: true
+        recentUpdate: true,
+        updateLabel: "최근 업데이트 2026.10"
     },
     {
         id: "bnty",
         name: "BNTY",
         projectType: "Personal Project",
         period: "2024.09 ~ 2024.10",
-        category: "FITNESS · PT MANAGEMENT",
+        category: "FITNESS & PT MANAGEMENT",
         summary:
             "트레이너와 회원을 연결하는 PT 관리 서비스",
         description:
@@ -131,7 +133,7 @@ export const projects = [
             "JWT 인증과 채팅방 접근 권한 검증"
         ],
         metric: "8.0s → 1.1s",
-        metricLabel: "Lighthouse 5회 측정 · LCP 약 86% 개선",
+        metricLabel: "LCP 약 86% 개선 (Lighthouse 5회 측정)",
         theme: {
             icon: "bg-blue-500/10 text-blue-500",
             border: "hover:border-blue-500/40",
@@ -139,7 +141,8 @@ export const projects = [
             glow: "bg-blue-500/10",
         },
         link: '/bnty',
-        recentUpdate: true
+        recentUpdate: true,
+        updateLabel: "최근 업데이트 2026.10"
     },
     {
         id: "mingle",

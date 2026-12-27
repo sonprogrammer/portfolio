@@ -71,12 +71,8 @@ export function InquiryManageCard({
                                 {room.userName}
                             </span>
 
-                            <span className="text-gray-700">
-                                ·
-                            </span>
-
                             <span>
-                                {userTypeMap[room.userType]}
+                                ({userTypeMap[room.userType]})
                             </span>
                         </div>
 

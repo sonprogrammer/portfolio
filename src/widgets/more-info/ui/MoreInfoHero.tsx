@@ -24,7 +24,7 @@ const quickProfile = [
     {
         label: "Current Focus",
         title: "Web & AI Engineering",
-        description: "System Architecture · Context Engineering · Harness Engineering · Automation"
+        description: "System Architecture, Context Engineering, Harness Engineering, Automation"
     }
 ];
 

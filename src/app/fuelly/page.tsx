@@ -14,7 +14,7 @@ export default function FuellyPage() {
       <ProjectHero
         name="Fuelly"
         projectType="Personal Project"
-        description="AI 기반 식단 추천과 영양 기록, 인증 흐름을 구현한 개인 맞춤 영양 관리 서비스"
+        description="공공데이터와 AI로 음식의 영양 정보를 찾고, 남은 목표에 맞는 음식을 추천하는 식단 관리 서비스"
         logoSrc="/fuelly-icon.png"
         githubUrl="https://github.com/sonprogrammer/fuelly"
         deployUrl="https://fuelly-mauve.vercel.app/"

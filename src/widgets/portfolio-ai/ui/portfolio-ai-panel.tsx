@@ -425,7 +425,7 @@ export function PortfolioAiPanel() {
 
                                                                     <span className="ml-1 text-zinc-500">
                                                                         {' '}
-                                                                        ·{' '}
+                                                                        {'>'}{' '}
                                                                         {
                                                                             source.heading
                                                                         }
