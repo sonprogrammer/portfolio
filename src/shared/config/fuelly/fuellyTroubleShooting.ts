@@ -2,6 +2,22 @@ import { TroubleshootingItem } from "@/shared/model/types";
 
 export const fuellyTroubleshooting: TroubleshootingItem[] = [
   {
+    title: "순차 요청과 전체 화면 로딩으로 느린 첫 화면 개선",
+    problem:
+      "앱을 다시 열 때마다 로그인 확인이 끝날 때까지 전체 화면 로딩이 화면을 가렸고, 오늘 식단은 그 뒤에야 요청해 도착까지 1,600ms가 걸렸습니다.",
+    reason:
+      "토큰을 재발급받아야 식단 API를 호출할 수 있어 두 요청이 차례로 실행됐습니다. 사용자 정보도 서버 데이터인데 Zustand persist로 localStorage에 저장해 개인정보가 브라우저에 남았습니다.",
+    solution:
+      "앱을 열 때는 토큰 재발급 응답에 사용자 정보와 오늘 식단을 함께 담아 요청을 한 번으로 줄였습니다. 화면을 먼저 보여 주고 아직 받지 못한 값만 스켈레톤으로 표시했으며, 사용자 정보는 TanStack Query로 옮겼습니다. DB가 1.5초 안에 응답하지 않으면 토큰만 먼저 보내 DB 지연이 로그인 실패로 이어지지 않게 했습니다. API 실행 지역도 DB와 같은 서울로 맞췄습니다.",
+    results: [
+      "Production 첫 회 제외 4~5회 중앙값 기준 오늘 식단 도착 1,600ms → 529ms로 약 67% 단축",
+      "전체 화면 로딩 제거 후 홈 화면 280ms에 표시 (FCP 5회 중앙값)",
+      "체중, 생년월일 등 개인정보의 localStorage 저장 제거",
+    ],
+    update: "신규",
+    tested: true,
+  },
+  {
     title: "공공데이터 우선 조회로 영양 정보 신뢰성 개선",
     problem:
       "AI가 모든 칼로리와 영양 정보를 추정하면 실제 제품 정보와 다른 값이 제공될 수 있었습니다.",
@@ -81,22 +97,6 @@ export const fuellyTroubleshooting: TroubleshootingItem[] = [
     tested: true,
   },
   {
-    title: "공유 식단의 NaNkcal 표시 오류",
-    problem:
-      "공유한 식단 화면에서 음식별 칼로리가 NaNkcal로 표시됐습니다.",
-    reason:
-      "Zod가 스키마에 정의되지 않은 음식 개수 필드를 오류 없이 제거해 칼로리 계산에 필요한 값이 사라졌습니다.",
-    solution:
-      "공유 식단 스키마에 음식 개수를 추가하고 파싱 이후 계산에 필요한 값이 유지되는지 확인하는 테스트를 작성했습니다.",
-    results: [
-      "공유 화면의 음식별 칼로리 정상 표시",
-      "스키마 파싱 이후 필수 계산 값 유지",
-      "회귀 테스트로 동일 오류 재발 방지",
-    ],
-    update: "신규",
-    tested: true,
-  },
-  {
     title: "토큰 재발급 중복과 오류 처리",
     problem:
       "Access Token 만료 요청이 동시에 발생하면 재발급 요청이 중복됐고, 재발급 성공 후 원래 요청이 실패해도 인증 오류로 잘못 안내될 수 있었습니다.",
@@ -115,15 +115,15 @@ export const fuellyTroubleshooting: TroubleshootingItem[] = [
   {
     title: "Redis 세션 무효화와 원자적 Refresh Token Rotation",
     problem:
-      "로그아웃한 Refresh Token이 만료 전까지 재사용될 수 있었고, 동시 재발급이나 응답 유실 상황에서는 토큰 상태가 불일치할 수 있었습니다.",
+      "로그아웃한 Refresh Token이 만료 전까지 재사용될 수 있었고, 재발급 응답 전에 새로고침하거나 탭 두 개를 열면 로그아웃됐습니다.",
     reason:
-      "JWT의 서명과 만료 시간만 검증하면 특정 세션을 즉시 종료할 수 없고, 토큰 검증과 교체가 분리되면 여러 요청이 같은 토큰을 동시에 유효하다고 판단할 수 있었습니다.",
+      "JWT의 서명과 만료 시간만으로는 특정 세션을 즉시 종료할 수 없었습니다. 또한 멱등성 키를 메모리에만 두어 새로고침한 화면이나 다른 탭은 새로운 키로 요청했고, 서버는 이미 교체된 토큰의 재사용으로 판단해 거부했습니다.",
     solution:
-      "Refresh Token 해시와 세션 ID를 Redis에 저장하고 로그아웃 시 해당 세션을 삭제했습니다. Lua Script로 검증과 교체를 원자적으로 처리하고 Idempotency-Key에 해당하는 발급 결과를 30초간 저장해 응답 유실 시 복구했습니다.",
+      "Refresh Token 해시와 세션 ID를 Redis에 저장하고 로그아웃 시 해당 세션을 삭제했습니다. Lua Script로 검증과 교체를 원자적으로 처리했으며, 응답을 받을 때까지 멱등성 키를 localStorage에 최대 30초간 보관해 새로고침한 화면과 다른 탭에서도 기존 발급 결과를 복구하도록 했습니다.",
     results: [
-      "로그아웃한 세션의 Refresh Token 즉시 무효화",
-      "동시 요청의 중복 Rotation과 이전 토큰 재사용 차단",
-      "동일한 Idempotency-Key 재요청 시 기존 발급 결과 복구",
+      "로그아웃한 세션 즉시 무효화 및 이전 Refresh Token 재사용 차단 유지",
+      "탭 두 개를 동시에 열 때 로그인 유지 0/5 → 5/5 (로컬 측정)",
+      "빠르게 두 번 새로고침할 때 로그인 유지 12/14 → 14/14 (로컬 측정)",
     ],
     update: "신규",
     tested: true,

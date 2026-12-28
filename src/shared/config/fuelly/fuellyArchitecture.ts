@@ -60,7 +60,7 @@ export const fuellyArchitecture: ArchitectureItem[] = [
       "로그인 세션별 Refresh Token SHA-256 해시를 Redis에 저장",
       "Redis Lua Script로 토큰 검증과 Rotation을 원자적으로 처리",
       "로그아웃 시 jti에 해당하는 Redis 세션을 삭제해 기존 토큰 무효화",
-      "Idempotency-Key로 응답 유실 시 30초간 기존 발급 결과 복구",
+      "멱등성 키로 응답 유실, 새로고침, 여러 탭 상황에서 30초간 기존 발급 결과 복구",
     ],
     update: "신규",
   },
@@ -85,7 +85,7 @@ export const fuellyArchitecture: ArchitectureItem[] = [
 
     points: [
       "TanStack Query 기반 Custom Hook으로 서버 데이터 조회 및 변경 및 캐싱 관리",
-      "Zustand를 이용한 클라이언트 전역 상태 관리",
+      "사용자 정보는 TanStack Query로 관리하고, Access Token과 AI 추천 결과 같은 클라이언트 상태만 Zustand로 관리",
       "반복되는 상태와 비즈니스 로직을 Custom Hook으로 분리해 컴포넌트의 UI 책임과 데이터 처리 책임 구분",
 
     ],

@@ -46,7 +46,7 @@ export const projects = [
         summary:
             "공공데이터와 AI로 영양 정보를 찾고, 남은 목표에 맞는 음식을 추천하는 식단 관리 서비스",
         description:
-            "공공데이터에서 영양 정보를 먼저 찾고 없는 값만 AI로 추정하도록 개선했습니다. SDK와 앱의 중복 재시도를 제거해 AI 요청을 줄이고, Redis 기반 Refresh Token Rotation과 서버 측 무효화로 인증 안정성을 강화했습니다.",
+            "공공데이터에서 영양 정보를 먼저 찾고 없는 값만 AI로 추정하도록 개선했습니다. 첫 화면에 필요한 요청을 하나로 합치고 화면을 먼저 표시해 홈 화면 로딩을 줄였으며, Redis 기반 Refresh Token Rotation과 서버 측 무효화로 인증 안정성을 강화했습니다.",
         icon: BrainCircuit,
         technologies: [
             "Next.js",
@@ -58,11 +58,11 @@ export const projects = [
         ],
         highlights: [
             "공공데이터 우선 조회 및 AI 추정값 보완",
-            "AI 중복 재시도 제거 및 사용자별 요청 제한",
+            "AI 중복 재시도 제거로 최대 요청 6회 → 2회",
             "Redis 기반 Refresh Token Rotation 및 서버 측 무효화",
         ],
-        metric: "67%↓",
-        metricLabel: "AI 최대 요청 6회 → 2회 (Mock 서버 측정)",
+        metric: "1.6s → 0.53s",
+        metricLabel: "홈 화면 로딩 약 67% 단축 (Production 첫 회 제외 4~5회 중앙값)",
         theme: {
             icon: "bg-emerald-500/10 text-emerald-500",
             border: "hover:border-emerald-500/40",

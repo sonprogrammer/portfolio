@@ -1,7 +1,7 @@
-import { mungImplementation, mungpassTechChoice, mungTechnologyGroup } from "@/shared/config/mungpass";
+import {  mungpassTechChoice, mungTechnologyGroup } from "@/shared/config/mungpass";
 import { mungTroubleshooting } from "@/shared/config/mungpass/mungTroubleShooting";
 import { FunctionReveal } from "@/shared/ui/Function-reveal";
-import { ArchitectureImgCard, ImplementationCard, ProjectHero, SectionHeader, TechChoiceCard, TechnologyCard, TroubleshootingCard } from "@/shared/ui/project-section-ui";
+import { ArchitectureImgCard, ProjectHero, SectionHeader, TechChoiceCard, TechnologyCard, TroubleshootingCard } from "@/shared/ui/project-section-ui";
 import { ProjectMotivation } from "@/shared/ui/ProjectMotivation/ui";
 import { MungpassArchitecture } from "@/widgets/mungpass/architecture/ui";
 import { MungpassFeatures } from "@/widgets/mungpass/features";

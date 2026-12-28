@@ -15,10 +15,10 @@ const metrics = [
   },
   {
     value: 67,
-    suffix: "%↓",
-    label: "AI 한도 초과 시 최대 요청 6회 → 2회",
+    suffix: "%",
+    label: "홈 화면 로딩 1.6초 → 0.53초",
     project: "Fuelly",
-    measurement: "SDK와 앱의 중복 재시도 제거, Mock 서버 측정",
+    measurement: "Production 첫 회 제외 4~5회 중앙값",
     color: 'text-emerald-500'
   },
   {
