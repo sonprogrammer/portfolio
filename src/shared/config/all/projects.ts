@@ -22,9 +22,10 @@ export const projects = [
         highlights: [
             "QR 기반 O2O 이용 흐름",
             "B2B 운영 대시보드",
+            "첫 로딩 브라우저 요청 8개 → 1개",
         ],
-        metric: "10.16s → 0.27s",
-        metricLabel: "AI 매출 분석 재조회 약 97% 단축 (Chrome Network 5회 측정)",
+        metric: "3.90s → 1.11s",
+        metricLabel: "사장님 대시보드 로딩 약 72% 단축 (Production 첫 회 제외 5회 평균)",
         theme: {
             icon: "bg-orange-500/10 text-orange-500",
             border: "hover:border-orange-500/40",
@@ -33,7 +34,8 @@ export const projects = [
         },
         featured: true,
         link: '/mungpass',
-        recentUpdate: true
+        recentUpdate: true,
+        updateLabel: "최근 업데이트 2026.12"
     },
     {
         id: "fuelly",

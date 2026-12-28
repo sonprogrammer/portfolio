@@ -3,6 +3,21 @@ import { TroubleshootingItem } from "@/shared/model/types";
 
 export const mungTroubleshooting: TroubleshootingItem[] = [
   {
+    title: "Server Action 순차 실행으로 느린 대시보드 로딩 개선",
+    update: "신규",
+    problem:
+      "사장님이 대시보드에 들어오면 화면 틀만 먼저 표시되고 오늘 방문 수와 예상 매출 등 카드 4개의 숫자가 모두 표시되기까지 평균 3.90초가 걸렸습니다.",
+    reason:
+      "요청별 시작과 종료 시간을 측정한 결과, 클라이언트에서 호출한 8개의 Server Action이 앞 요청이 끝난 뒤에 순서대로 실행되고 있었습니다.",
+    solution:
+      "첫 화면에 필요한 데이터를 서버 컴포넌트에서 병렬로 조회하고 TanStack Query의 HydrationBoundary로 클라이언트 캐시에 전달했습니다. layout과 page가 함께 사용하는 매장 정보는 React cache로 묶어 한 요청에서 한 번만 조회하도록 구성했습니다.",
+    results: [
+      "Production 환경에서 첫 회를 제외한 5회 평균 기준 대시보드 로딩 3.90초 → 1.11초로 약 72% 단축",
+      "첫 로딩 시 브라우저가 보내는 요청 8개 → 1개",
+      "기존 Custom Hook과 실시간 갱신 구조 유지",
+    ],
+  },
+  {
     title: "AI 분석 결과 DB 저장과 재사용으로 중복 호출 및 재조회 시간 단축",
     problem:
       "사장님이 같은 날 매출 현황을 확인할 때마다 Gemini API를 호출하면 동일한 분석이 반복 생성되고 불필요한 응답 대기 시간과 API 비용이 발생했습니다.",
@@ -10,11 +25,11 @@ export const mungTroubleshooting: TroubleshootingItem[] = [
     reason:
       "매출 분석 결과를 조회할 때마다 새롭게 생성하는 구조였기 때문에 동일 날짜의 반복 조회도 모두 별도의 AI API 요청으로 처리됐습니다.",
     solution:
-      "AI 매출 분석 결과를 DB에 저장하고 같은 날짜에는 저장된 결과를 재사용하도록 구성해 Gemini API가 하루에 한 번만 호출되도록 제한했습니다.",
+      "AI 매출 분석 결과를 DB에 저장하고 같은 날짜의 기본 조회에서는 저장된 결과를 재사용하도록 구성했습니다. 사용자가 새로운 분석을 요청하는 경우에는 다시 생성할 수 있도록 기존 기능을 유지했습니다.",
     results: [
-      "Chrome DevTools Network 탭 5회 측정 기준 AI 신규 분석 평균 10.16초 → DB 조회 평균 0.27초",
-      "반복 조회 응답 시간 약 97% 단축",
-      "동일 날짜의 중복 AI 분석 요청 방지",
+      "같은 날짜의 기본 재조회에서 저장된 AI 분석 결과 재사용",
+      "화면을 다시 열 때 불필요한 AI 분석 재생성 방지",
+      "사용자가 새로운 분석을 요청하는 흐름 유지",
     ],
   },
   {

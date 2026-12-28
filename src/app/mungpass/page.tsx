@@ -18,6 +18,7 @@ export default function MungpassPage() {
         githubUrl="https://github.com/sonprogrammer/Mungpass"
         deployUrl="https://mungpass.vercel.app"
         period="2026.01 ~ 2026.05"
+        updatedAt="2026.12"
         accentClassName="text-orange-400"
         borderClassName="border-orange-500/20"
       />
@@ -134,7 +135,7 @@ export default function MungpassPage() {
         <SectionHeader
           number="05"
           title="트러블슈팅"
-          description="서비스 확장 과정에서 발생한 코드 복잡도와 AI API 반복 호출 문제를 구조적으로 개선했습니다."
+          description="대시보드 초기 로딩과 AI API 반복 호출, 캐시 및 인증 과정에서 발생한 문제를 분석하고 개선했습니다."
         />
 
         <div className="space-y-6 px-5 md:px-10 xl:px-20 ">

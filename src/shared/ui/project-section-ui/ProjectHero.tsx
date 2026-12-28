@@ -13,6 +13,7 @@ interface ProjectHeroProps {
     deployUrl?: string;
     role?: string;
     period: string;
+    updatedAt?: string;
     accentClassName?: string;
     borderClassName?: string;
 }
@@ -26,6 +27,7 @@ export function ProjectHero({
     deployUrl,
     role,
     period,
+    updatedAt,
     accentClassName,
     borderClassName
 }: ProjectHeroProps) {
@@ -69,6 +71,14 @@ export function ProjectHero({
                             <span className="pb-1 text-xs font-semibold text-gray-500 sm:text-sm">
                                 {period}
                             </span>
+
+                            {updatedAt && (
+                                <span
+                                    className={`mb-1 rounded-full border px-2.5 py-1 text-[11px] font-bold ${accentClassName} ${borderClassName}`}
+                                >
+                                    최근 업데이트 {updatedAt}
+                                </span>
+                            )}
                         </div>
 
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-400">

@@ -6,11 +6,11 @@ import Link from "next/link";
 
 const metrics = [
   {
-    value: 97,
+    value: 72,
     suffix: '%',
-    label: "AI 매출 분석 재조회 10.16초 → 0.27초",
+    label: "사장님 대시보드 로딩 3.90초 → 1.11초",
     project: "MungPass",
-    measurement: "Chrome Network 5회 측정",
+    measurement: "브라우저 요청 8개 → 1개 (Production 첫 회 제외 5회 평균)",
     color: 'text-orange-400'
   },
   {

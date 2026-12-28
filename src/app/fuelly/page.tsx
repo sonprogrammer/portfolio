@@ -19,6 +19,7 @@ export default function FuellyPage() {
         githubUrl="https://github.com/sonprogrammer/fuelly"
         deployUrl="https://fuelly-mauve.vercel.app/"
         period="2025.12 ~ 2026.01"
+        updatedAt="2026.12"
         accentClassName="text-emerald-400"
         borderClassName="border-emerald-500/20"
       />
