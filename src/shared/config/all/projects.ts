@@ -22,10 +22,10 @@ export const projects = [
         highlights: [
             "QR 기반 O2O 이용 흐름",
             "B2B 운영 대시보드",
-            "첫 로딩 브라우저 요청 8개 → 1개",
+            "Server Action 8~9개 순차 실행을 서버 병렬 조회로 전환",
         ],
-        metric: "3.90s → 1.11s",
-        metricLabel: "사장님 대시보드 로딩 약 72% 단축 (Production 첫 회 제외 5회 평균)",
+        metric: "72~74%",
+        metricLabel: "대시보드 3.90s → 1.11s\n매장 관리 4.13s → 1.08s (Production 5회 평균)",
         theme: {
             icon: "bg-orange-500/10 text-orange-500",
             border: "hover:border-orange-500/40",

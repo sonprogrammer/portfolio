@@ -6,11 +6,11 @@ import Link from "next/link";
 
 const metrics = [
   {
-    value: 72,
-    suffix: '%',
-    label: "사장님 대시보드 로딩 3.90초 → 1.11초",
+    value: 70,
+    suffix: '%+',
+    label: "대시보드, 매장 관리 로딩 단축",
     project: "MungPass",
-    measurement: "브라우저 요청 8개 → 1개 (Production 첫 회 제외 5회 평균)",
+    measurement: "Server Action 8~9개 서버 병렬 조회 (Production 5회 평균)",
     color: 'text-orange-400'
   },
   {

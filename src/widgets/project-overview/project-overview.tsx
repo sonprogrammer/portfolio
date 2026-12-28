@@ -97,23 +97,23 @@ export function ProjectOverview() {
               </div>
             </div>
 
-            <div className="rounded-2xl border  p-5 border-zinc-800 bg-zinc-950">
+            <div className="rounded-2xl border p-4 border-zinc-800 bg-zinc-950">
               <p className="text-xs font-bold text-zinc-400">
                 KEY RESULT
               </p>
 
               <strong
-                className={`mt-2 block text-4xl font-black tracking-tight ${featuredProject.theme.text}`}
+                className={`mt-1 block text-4xl font-black tracking-tight ${featuredProject.theme.text}`}
               >
                 {featuredProject.metric}
               </strong>
 
-              <p className="mt-1 text-sm font-semibold text-zinc-300">
+              <p className="mt-1 whitespace-pre-line text-[11px] font-semibold leading-4 text-zinc-300">
                 {featuredProject.metricLabel}
               </p>
 
-              <div className=" border-t py-5 border-zinc-800">
-                <ul className="space-y-2">
+              <div className="border-t py-3 border-zinc-800">
+                <ul className="space-y-1">
                   {featuredProject.highlights.map(highlight => (
                     <li
                       key={highlight}
@@ -127,7 +127,7 @@ export function ProjectOverview() {
 
               <Link
                 href={featuredProject.link}
-                className={`flex items-center justify-between border-t pt-5 text-sm font-black border-zinc-800 ${featuredProject.theme.text}`}
+                className={`flex items-center justify-between border-t pt-3 text-sm font-black border-zinc-800 ${featuredProject.theme.text}`}
               >
                 <span>프로젝트 상세 보기</span>
 
