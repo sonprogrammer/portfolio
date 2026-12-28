@@ -62,7 +62,7 @@ export const projects = [
             "Redis 기반 Refresh Token Rotation 및 서버 측 무효화",
         ],
         metric: "1.6s → 0.53s",
-        metricLabel: "홈 화면 로딩 약 67% 단축 (Production 첫 회 제외 4~5회 중앙값)",
+        metricLabel: "홈 화면 로딩 약 67% 단축 (Production 첫 회 제외 5회 평균)",
         theme: {
             icon: "bg-emerald-500/10 text-emerald-500",
             border: "hover:border-emerald-500/40",
