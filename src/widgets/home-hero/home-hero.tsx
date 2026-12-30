@@ -18,23 +18,23 @@ const metrics = [
     suffix: "%",
     label: "홈 화면 로딩 1.6초 → 0.53초",
     project: "Fuelly",
-    measurement: "Production 첫 회 제외 4~5회 중앙값",
+    measurement: "Production 첫 회 제외 5회 평균",
     color: 'text-emerald-500'
   },
   {
-    value: 81,
+    value: 95,
     suffix: '%',
-    label: "초기 시세 로딩 4.68초 → 0.9초",
+    label: "코인 상세 화면 WebSocket 수신량 감소",
     project: "Virtual Coin",
-    measurement: "Production, Chrome Network 5회 측정",
+    measurement: "개선 전후 동시 비교 (10초씩 5회 평균)",
     color: 'text-red-400'
   },
   {
-    value: 86,
+    value: 75,
     suffix: '%',
-    label: "LCP 8.0초 → 1.1초",
+    label: "첫 화면 모바일 LCP 7.7초 → 1.9초",
     project: "BNTY",
-    measurement: "Lighthouse 5회 측정",
+    measurement: "Lighthouse 모바일 5회 평균",
     color: 'text-blue-400'
   },
 

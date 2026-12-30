@@ -131,7 +131,7 @@ test('붙여 쓴 Virtual Coin 이름을 정규화하고 검색 후보를 10개�
         {
             query: 'Virtual Coin 단위테스트한게 뭐야?',
             matchCount: 10,
-            project: 'virtual_coin',
+            projects: ['virtual_coin'],
         },
     )
     assert.deepEqual(
@@ -139,7 +139,7 @@ test('붙여 쓴 Virtual Coin 이름을 정규화하고 검색 후보를 10개�
         {
             query: 'Virtual Coin 테스트 내용 알려줘',
             matchCount: 10,
-            project: 'virtual_coin',
+            projects: ['virtual_coin'],
         },
     )
 })
@@ -176,5 +176,37 @@ test('프로젝트 질문은 다른 프로젝트 청크를 제외한 뒤 관련 
     assert.equal(
         selected.some(match => match.heading === 'WebSocket 동기화'),
         true,
+    )
+})
+
+test('여러 프로젝트 질문은 모든 이름을 정규화하고 프로젝트당 검색 후보를 확보한다', () => {
+    assert.deepEqual(
+        getPortfolioSearchPlan('퓨얼리, 비엔티, virtualcoin의 성능 개선을 비교해줘'),
+        {
+            query: 'Fuelly, BNTY, Virtual Coin의 성능 개선을 비교해줘',
+            matchCount: 30,
+            projects: ['bnty', 'fuelly', 'virtual_coin'],
+        },
+    )
+})
+
+test('여러 프로젝트 질문은 한 프로젝트의 상위 청크가 다른 프로젝트를 밀어내지 않는다', () => {
+    const matches = [
+        ...Array.from({ length: 6 }, (_, index) =>
+            createMatch('bnty', `BNTY 항목 ${index + 1}`, '모바일 성능', 0.9 - index * 0.01),
+        ),
+        createMatch('mungpass', '대시보드 로딩', '대시보드 성능', 0.81),
+        createMatch('fuelly', '첫 화면 식단 표시', '1,584ms에서 527ms', 0.8),
+        createMatch('virtual_coin', '호가 수신량', '95.7% 감소', 0.79),
+    ]
+
+    const selected = selectPortfolioMatches(
+        'Fuelly 홈 로딩, BNTY 모바일 LCP, Virtual Coin 호가 수신량을 각각 알려줘.',
+        matches,
+    )
+
+    assert.deepEqual(
+        selected.map(match => match.heading),
+        ['BNTY 항목 1', 'BNTY 항목 2', '첫 화면 식단 표시', '호가 수신량'],
     )
 })

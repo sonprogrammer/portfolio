@@ -20,12 +20,13 @@ export const architectureItems: ArchitectureItem[] = [
     icon: QrCode,
     title: "QR 기반 회원 연결과 PT 차감",
     description:
-      "회원이 트레이너의 QR을 스캔하면 연결 관계를 확인하고, 서버에서 회원의 잔여 PT 횟수를 차감하도록 구성했습니다.",
+      "회원이 휴대폰 기본 카메라나 앱에서 트레이너의 QR을 스캔하면 체크인 화면으로 이동하고, 확인 버튼을 누르면 서버에서 연결 관계를 검증해 잔여 PT를 1회 차감합니다.",
     points: [
-      "QR에 담긴 트레이너 ID와 인증된 회원 ID로 연결 처리",
+      "체크인 URL을 QR로 제공하고, 로그인 전이면 주소를 sessionStorage에 저장해 로그인 후 복귀",
       "트레이너의 PT 추가 API와 회원의 PT 차감 API 분리",
-      "서버에서 차감량을 1회로 고정하고 잔여 횟수 조건과 $inc로 차감",
-      "useRef 기반 잠금으로 카메라의 연속 인식에 따른 중복 요청 방지"
+      "MongoDB findOneAndUpdate로 최근 3시간 체크인 확인과 시각 갱신을 한 번에 처리",
+      "서버에서 잔여 횟수를 확인해 $inc로 1회 차감하고, 3시간 이내 재체크인은 회원에게 다시 확인",
+      "useRef 기반 잠금으로 카메라의 연속 인식에 따른 중복 요청 방지",
     ],
     update: '개선'
   },
@@ -35,7 +36,7 @@ export const architectureItems: ArchitectureItem[] = [
     description: "사용자 식별은 검증된 JWT를 기준으로 처리하고, 화면 접근에 필요한 인증 상태 복구와 데이터별 권한 검사를 구성했습니다.",
     points: [
       "Access Token은 메모리, Refresh Token은 HttpOnly 쿠키로 관리",
-      "새로고침 시 토큰 재발급과 사용자 정보 조회로 인증 상태 복구",
+      "토큰 재발급 응답에 회원 정보를 함께 담아 새로고침 시 인증 복구 요청 2회 → 1회",
       "동시 401 요청의 토큰 재발급 요청 공유와 기존 요청 재시도",
       "게시물 삭제 시 소유권 확인 및 역할별 데이터 접근 제한",
       "Socket.IO 연결 시 JWT 검증과 채팅방 참여 권한 검사"
@@ -51,8 +52,11 @@ export const architectureItems: ArchitectureItem[] = [
       "React와 TypeScript 기반 클라이언트 구현",
       "Node.js와 Express 기반 REST API 서버 구성",
       "클라이언트가 전달한 사용자 정보 대신 검증된 JWT로 요청 사용자 식별",
-      "조회 대상 회원과 채팅방 ID는 요청으로 받고 서버에서 접근 권한 확인"
+      "조회 대상 회원과 채팅방 ID는 요청으로 받고 서버에서 접근 권한 확인",
+      "서비스 워커로 앱 화면 파일을 캐시하고 API 응답은 네트워크에서 조회",
+      "연결 실패와 인증 만료를 구분하고, 새 버전이 있으면 사용자가 업데이트할 수 있도록 안내",
     ],
+    update: "개선"
   },
   {
     icon: Database,

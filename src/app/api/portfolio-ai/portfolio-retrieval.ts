@@ -13,6 +13,7 @@ export interface PortfolioMatch {
 
 const DEFAULT_MATCH_COUNT = 5
 const PROJECT_MATCH_COUNT = 10
+const MAX_COMPARISON_MATCHES_PER_PROJECT = 2
 const MAX_UPDATE_MATCHES_PER_PROJECT = 2
 const PROJECT_ORDER = [
     'bnty',
@@ -47,14 +48,14 @@ const PROJECTS = [
     },
 ] as const
 
-function getRequestedProject(question: string) {
-    return PROJECTS.find(({ pattern }) => pattern.test(question))
+function getRequestedProjects(question: string) {
+    return PROJECTS.filter(({ pattern }) => pattern.test(question))
 }
 
 function isPortfolioWideUpdateQuestion(question: string) {
     return (
         UPDATE_QUESTION_PATTERN.test(question) &&
-        !getRequestedProject(question)
+        getRequestedProjects(question).length === 0
     )
 }
 
@@ -65,23 +66,18 @@ export function getPortfolioRetrievalMode(question: string) {
 }
 
 export function getPortfolioSearchPlan(question: string) {
-    const requestedProject = getRequestedProject(question)
-
-    if (!requestedProject) {
-        return {
-            query: question,
-            matchCount: DEFAULT_MATCH_COUNT,
-            project: null,
-        }
-    }
+    const requestedProjects = getRequestedProjects(question)
 
     return {
-        query: question.replace(
-            requestedProject.pattern,
-            requestedProject.canonicalName,
+        query: requestedProjects.reduce(
+            (query, { pattern, canonicalName }) =>
+                query.replace(pattern, canonicalName),
+            question,
         ),
-        matchCount: PROJECT_MATCH_COUNT,
-        project: requestedProject.project,
+        matchCount: requestedProjects.length
+            ? PROJECT_MATCH_COUNT * requestedProjects.length
+            : DEFAULT_MATCH_COUNT,
+        projects: requestedProjects.map(({ project }) => project),
     }
 }
 
@@ -90,12 +86,19 @@ export function selectPortfolioMatches(
     matches: PortfolioMatch[],
 ) {
     if (!isPortfolioWideUpdateQuestion(question)) {
-        const { project } = getPortfolioSearchPlan(question)
-        const projectMatches = project
-            ? matches.filter(match => match.project === project)
-            : matches
+        const { projects } = getPortfolioSearchPlan(question)
 
-        return projectMatches.slice(0, DEFAULT_MATCH_COUNT)
+        if (projects.length === 0) {
+            return matches.slice(0, DEFAULT_MATCH_COUNT)
+        }
+
+        const limit = projects.length === 1
+            ? DEFAULT_MATCH_COUNT
+            : MAX_COMPARISON_MATCHES_PER_PROJECT
+
+        return projects.flatMap(project =>
+            matches.filter(match => match.project === project).slice(0, limit),
+        )
     }
 
     const updateMatches = matches.filter(

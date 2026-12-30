@@ -83,7 +83,7 @@ export const projects = [
         summary:
             "Upbit API 기반 실시간 모의 코인 투자 서비스",
         description:
-            "REST, WebSocket 하이브리드 구조로 초기 시세 로딩을 개선하고, 최신 데이터 동기화와 WebSocket 자동 재연결을 통해 실시간 시세의 정합성과 안정성을 강화했습니다.",
+            "초기 시세는 REST로 조회하고 WebSocket으로 실시간 시세를 동기화합니다. 코인 상세 화면에서는 서버가 보고 있는 종목의 호가만 보내도록 바꿔 불필요한 데이터 전송을 줄였습니다.",
         icon: Bitcoin,
         technologies: [
             "React",
@@ -97,9 +97,10 @@ export const projects = [
         highlights: [
             "REST + WebSocket 하이브리드",
             "실시간 시세 정합성 및 장애 복구",
+            "코인 상세 화면 WebSocket 연결 2개 → 1개",
         ],
-        metric: "4.68s → 0.9s",
-        metricLabel: "초기 시세 로딩 약 81% 단축 (Production, Chrome Network 5회 측정)",
+        metric: "95.7%",
+        metricLabel: "코인 상세 화면 WebSocket 수신량 감소 (개선 전후 동시 비교, 10초씩 5회 평균)",
         theme: {
             icon: "bg-red-500/10 text-red-500",
             border: "hover:border-red-500/40",
@@ -108,7 +109,7 @@ export const projects = [
         },
         link: '/vc',
         recentUpdate: true,
-        updateLabel: "최근 업데이트 2026.10"
+        updateLabel: "최근 업데이트 2026.12"
     },
     {
         id: "bnty",
@@ -119,7 +120,7 @@ export const projects = [
         summary:
             "트레이너와 회원을 연결하는 PT 관리 서비스",
         description:
-            "QR 기반 PT 관리와 실시간 채팅을 구현하고, 초기 렌더링 성능과 JWT 기반 인증 및 접근 권한 처리를 개선했습니다.",
+            "QR 기반 PT 관리와 실시간 채팅을 구현하고, 로고를 경량화하고 화면별로 코드를 나눠 첫 화면 로딩을 개선했습니다.",
         icon: Dumbbell,
         technologies: [
             "React",
@@ -132,10 +133,10 @@ export const projects = [
         highlights: [
             "QR 기반 PT 관리",
             "실시간 1:1 채팅",
-            "JWT 인증과 채팅방 접근 권한 검증"
+            "첫 화면 메인 JS 348KB → 189KB (압축 기준)",
         ],
-        metric: "8.0s → 1.1s",
-        metricLabel: "LCP 약 86% 개선 (Lighthouse 5회 측정)",
+        metric: "7.7s → 1.9s",
+        metricLabel: "첫 화면 모바일 LCP 약 75% 단축 (Lighthouse 모바일 5회 평균)",
         theme: {
             icon: "bg-blue-500/10 text-blue-500",
             border: "hover:border-blue-500/40",
@@ -144,7 +145,7 @@ export const projects = [
         },
         link: '/bnty',
         recentUpdate: true,
-        updateLabel: "최근 업데이트 2026.10"
+        updateLabel: "최근 업데이트 2026.12"
     },
     {
         id: "mingle",

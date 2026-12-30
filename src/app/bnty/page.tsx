@@ -79,7 +79,7 @@ export default function BntyPage() {
         <SectionHeader
           number="05"
           title="트러블슈팅"
-          description="채팅 개발 과정에서 발생한 문제 및 초기 로딩 속도 저하 문제를 분석하고 구조적으로 개선했습니다."
+          description="모바일 첫 화면 로딩, QR 체크인 중복 차감, 오프라인에서 앱을 열 때 발생하는 문제를 개선했습니다."
         />
 
         <div className="space-y-6 px-5 md:px-10 lg:px-20">

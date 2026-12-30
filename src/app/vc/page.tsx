@@ -23,7 +23,7 @@ export default function VcPage() {
           githubUrl="https://github.com/sonprogrammer/VirtualCoin"
           deployUrl="https://virtualcoinn.onrender.com/"
           period="2025.03 ~ 2025.04"
-          updatedAt="2026.10"
+          updatedAt="2026.12"
           accentClassName="text-red-400"
           borderClassName="border-red-500/20"
         />
