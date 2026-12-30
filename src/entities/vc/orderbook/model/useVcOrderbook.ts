@@ -26,11 +26,7 @@ export function useVcOrderbook({ market }: UseVcOrderbookParams) {
   const [error, setError] = useState<string | null>(null)
 
   const subscribe = useCallback(() => {
-    if (realtimeUnavailable) {
-      setIsLoading(false)
-      setError('현재 실시간 서버를 사용할 수 없습니다.')
-      return
-    }
+    if (realtimeUnavailable) return
 
     setIsLoading(true);
     setError(null);
@@ -39,16 +35,7 @@ export function useVcOrderbook({ market }: UseVcOrderbookParams) {
   }, [market, realtimeUnavailable, socket])
 
   useEffect(() => {
-    setOrderbook(null)
-    setError(null)
-
-    if (realtimeUnavailable) {
-      setIsLoading(false)
-      setError('현재 실시간 서버를 사용할 수 없습니다.')
-      return
-    }
-
-    setIsLoading(true)
+    if (realtimeUnavailable) return
 
     const handleOrderbookUpdate = (nextOrderbook: VcOrderbook) => {
       if (nextOrderbook.market !== market) {
@@ -77,7 +64,7 @@ export function useVcOrderbook({ market }: UseVcOrderbookParams) {
     socket.on('connect', subscribe)
 
     if (socket.connected) {
-      subscribe();
+      socket.emit(VC_SOCKET_EVENTS.orderbookSubscribe, { market })
     }
 
     return () => {
@@ -104,6 +91,11 @@ export function useVcOrderbook({ market }: UseVcOrderbookParams) {
           },
         );
       }
+
+      // 코인이나 연결 상태가 바뀐 뒤 이전 호가가 남지 않게 비운다
+      setOrderbook(null)
+      setIsLoading(true)
+      setError(null)
     };
   }, [market, realtimeUnavailable, socket, subscribe])
 
@@ -118,8 +110,8 @@ export function useVcOrderbook({ market }: UseVcOrderbookParams) {
   return useMemo(
     () => ({
       orderbook,
-      isLoading,
-      error,
+      isLoading: isLoading && !realtimeUnavailable,
+      error: realtimeUnavailable ? '현재 실시간 서버를 사용할 수 없습니다.' : error,
       realtimeUnavailable,
       bestAskPrice,
       bestBidPrice,
