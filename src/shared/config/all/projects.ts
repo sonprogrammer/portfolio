@@ -61,8 +61,8 @@ export const projects = [
             "AI 중복 재시도 제거로 최대 요청 6회 → 2회",
             "Redis 기반 Refresh Token Rotation 및 서버 측 무효화",
         ],
-        metric: "1.6s → 0.53s",
-        metricLabel: "홈 화면 로딩 약 67% 단축 (Production 첫 회 제외 5회 평균)",
+        metric: "1.48s → 0.56s",
+        metricLabel: "홈 화면 재방문 로딩 약 62% 단축 (배포 환경 5회 평균)",
         theme: {
             icon: "bg-emerald-500/10 text-emerald-500",
             border: "hover:border-emerald-500/40",
@@ -100,7 +100,7 @@ export const projects = [
             "코인 상세 화면 WebSocket 연결 2개 → 1개",
         ],
         metric: "95.7%",
-        metricLabel: "코인 상세 화면 WebSocket 수신량 감소 (개선 전후 동시 비교, 10초씩 5회 평균)",
+        metricLabel: "코인 상세 화면 WebSocket 수신량 초당 1,208KB → 53KB (Playwright 10초씩 5회 평균)",
         theme: {
             icon: "bg-red-500/10 text-red-500",
             border: "hover:border-red-500/40",

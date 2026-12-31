@@ -79,7 +79,7 @@ export default function BntyPage() {
         <SectionHeader
           number="05"
           title="트러블슈팅"
-          description="모바일 첫 화면 로딩, QR 체크인 중복 차감, 오프라인에서 앱을 열 때 발생하는 문제를 개선했습니다."
+          description="모바일 첫 화면 로딩, QR 체크인 중복 차감, PWA 오프라인 대응과 웹 접근성을 개선했습니다."
         />
 
         <div className="space-y-6 px-5 md:px-10 lg:px-20">

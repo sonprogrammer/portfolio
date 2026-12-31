@@ -46,4 +46,18 @@ export const troubleshootingItems: TroubleshootingItem[] = [
       "오프라인에서 앱 화면과 연결 상태 안내 및 다시 시도 버튼 표시",
     ],
   },
+  {
+    title: "웹 접근성 개선",
+    update: "개선",
+    tested: true,
+    problem:
+      "Lighthouse로 12개 화면을 점검한 결과 접근성 점수가 82~97점이었습니다.",
+    reason:
+      "일부 글자가 배경과 충분히 구분되지 않았고, 아이콘만 있는 버튼과 링크에 접근 가능한 이름이 없었습니다. 본문을 나타내는 main 요소도 빠져 있었습니다.",
+    solution:
+      "글자와 배경의 대비를 높이고, 아이콘 버튼과 링크에 텍스트나 aria-label로 접근 가능한 이름을 추가했습니다. 공통 레이아웃에는 main 요소를 적용했습니다.",
+    results: [
+      "Lighthouse 접근성 점수 82~97점 → 12개 화면 모두 100점 (모바일, 데스크톱 동일)",
+    ],
+  },
 ];

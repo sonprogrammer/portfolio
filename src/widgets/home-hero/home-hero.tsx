@@ -14,11 +14,11 @@ const metrics = [
     color: 'text-orange-400'
   },
   {
-    value: 67,
+    value: 62,
     suffix: "%",
-    label: "홈 화면 로딩 1.6초 → 0.53초",
+    label: "홈 화면 재방문 시 로딩 1.48초 → 0.56초",
     project: "Fuelly",
-    measurement: "Production 첫 회 제외 5회 평균",
+    measurement: "배포 환경 5회 평균",
     color: 'text-emerald-500'
   },
   {
@@ -26,7 +26,7 @@ const metrics = [
     suffix: '%',
     label: "코인 상세 화면 WebSocket 수신량 감소",
     project: "Virtual Coin",
-    measurement: "개선 전후 동시 비교 (10초씩 5회 평균)",
+    measurement: "초당 1,208KB → 53KB (10초씩 5회 평균)",
     color: 'text-red-400'
   },
   {
